@@ -1,0 +1,47 @@
+## Root logger level and appender
+#log4j.rootLogger=INFO, console
+#
+## Console Appender Configuration
+#log4j.appender.console=org.apache.log4j.ConsoleAppender
+#log4j.appender.console.target=System.out
+#log4j.appender.console.layout=org.apache.log4j.PatternLayout
+#log4j.appender.console.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n
+#
+## File Appender Configuration (optional - if you want to log to a file)
+#log4j.appender.file=org.apache.log4j.FileAppender
+#log4j.appender.file.File=logs/application.log
+#log4j.appender.file.Append=true
+#log4j.appender.file.layout=org.apache.log4j.PatternLayout
+#log4j.appender.file.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n
+#
+## Log level for different packages
+#log4j.logger.com.example=DEBUG
+#log4j.logger.org.springframework=WARN
+#log4j.logger.org.apache.http=ERROR
+#
+## Optional: Customize logging levels for specific classes or packages
+#log4j.logger.com.microsoft.graph=DEBUG
+#
+#
+#
+#
+#
+
+
+# threshold for Prod - if performance is a prob ERROR. INFO OTHERWISE.
+log4j.threshold=DEBUG
+# rootLogger For Dev
+log4j.rootLogger=ALL,INFO,DEBUG, Trace,stdout
+# rootLogger For Prod 
+# log4j.rootLogger=ALL,INFO,DEBUG, Trace
+log4j.appender.stdout=org.apache.log4j.ConsoleAppender
+log4j.appender.stdout.layout=org.apache.log4j.PatternLayout
+log4j.appender.Trace=org.apache.log4j.RollingFileAppender
+log4j.appender.Trace.File=C:/BackendServicesLogs1/Teamworks-ws.log
+log4j.appender.Trace.MaxFileSize=10240KB
+# Keep one backup file
+log4j.appender.Trace.MaxBackupIndex=100
+log4j.appender.Trace.layout=org.apache.log4j.PatternLayout
+log4j.appender.stdout.layout.ConversionPattern=%d %-5p [%c{1}] %L - %m%n
+log4j.appender.Trace.layout.ConversionPattern=%d %-5p [%c{1}] %L - %m%n
+log4j.appender.Trace.threshold=ALL
